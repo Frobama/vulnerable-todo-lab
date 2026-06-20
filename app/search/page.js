@@ -24,8 +24,15 @@ export default async function SearchPage({ searchParams }) {
       </form>
 
       {/* VULN V1: q sin sanitizar, inyectado como HTML */}
-      <p dangerouslySetInnerHTML={{ __html: `Resultados para: <b>${q}</b>` }} />
-
+      {/* <p dangerouslySetInnerHTML={{ __html: `Resultados para: <b>${q}</b>` }} /> 
+        Se utiliza la propiedad dangerouslySetInnerHTML para inyectar HTML en el DOM.
+        Sin embargo, esta propiedad es peligrosa y debe usarse con precaución.
+        Para evitar vulnerabilidades de XSS, se debe sanitizar el HTML antes de inyectarlo.
+        Otra forma de remediarlo, es eliminar el uso de dangerouslySetInnerHTML y renderizar 
+        el texto directamente. React escapa automaticamente cualquier valor que se coloque
+        entre llaves, convirtiendo valores como "<" por su entidad HTML "&lt;".
+      */}
+      <p>Resultados para: <b>{q}</b></p>
       <ul>
         {results.map((t) => (
           <li key={t.id}>{t.title}</li>
