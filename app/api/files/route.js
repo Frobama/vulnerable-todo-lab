@@ -1,5 +1,5 @@
 import { readFileSync } from 'fs';
-import { join } from 'path';
+import { join, basename } from 'path';
 import { CORS } from '@/lib/store';
 
 /**
@@ -14,8 +14,9 @@ const NOTES_DIR = join(process.cwd(), 'data', 'notes');
 export async function GET(req) {
   const name = new URL(req.url).searchParams.get('name') || 'bienvenida.txt';
   try {
-    // <-- Falta: validar/normalizar `name` y confinarlo a NOTES_DIR
-    const content = readFileSync(join(NOTES_DIR, name), 'utf-8');
+    // Corrección (V2 Path Traversal): Se utiliza `basename` para extraer únicamente el nombre del archivo, ignorando prefijos de directorio (ej. ../) e impidiendo el salto de directorios.
+    const safeName = basename(name);
+    const content = readFileSync(join(NOTES_DIR, safeName), 'utf-8');
     return new Response(content, {
       status: 200,
       headers: { 'Content-Type': 'text/plain; charset=utf-8', ...CORS },

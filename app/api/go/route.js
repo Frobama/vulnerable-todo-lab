@@ -8,7 +8,17 @@ import { CORS } from '@/lib/store';
  */
 export async function GET(req) {
   const url = new URL(req.url).searchParams.get('url') || '/';
-  // <-- Falta: validar que `url` sea una ruta interna o este en una allowlist
+  
+  // Corrección (V3 Open Redirect): Se restringe la redirección a rutas relativas (locales)
+  // o a una lista blanca explícita de dominios confiables (en este caso, ucn.cl).
+  // Esto evita que un atacante use el endpoint para redirigir a sitios maliciosos (phishing).
+  const isRelative = url.startsWith('/') && !url.startsWith('//');
+  const isAllowedDomain = url.startsWith('https://www.ucn.cl');
+
+  if (!isRelative && !isAllowedDomain) {
+    return new Response('Redirección no permitida', { status: 403, headers: CORS });
+  }
+
   return new Response(null, {
     status: 302,
     headers: { Location: url, ...CORS },
