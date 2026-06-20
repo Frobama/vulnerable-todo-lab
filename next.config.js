@@ -31,8 +31,8 @@ const securityHeaders = [
     key: 'Content-Security-Policy',
     value: [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
-      "style-src 'self' 'unsafe-inline'",
+      "script-src 'self' 'unsafe-eval'",
+      "style-src 'self'",
       "img-src 'self' data:",
       "font-src 'self'",
       "connect-src 'self'",
@@ -42,6 +42,10 @@ const securityHeaders = [
       "frame-ancestors 'none'",
       "upgrade-insecure-requests",
     ].join('; '),
+  },
+  {
+    key: 'Cross-Origin-Resource-Policy',
+    value: 'same-origin',
   },
   {
     // Previene Clickjacking: impide que la app sea embebida en un <iframe>
@@ -69,6 +73,7 @@ const securityHeaders = [
 ];
 
 const nextConfig = {
+  poweredByHeader: false,
   async headers() {
     return [
       {
