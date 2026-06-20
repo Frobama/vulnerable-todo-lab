@@ -52,6 +52,10 @@ const securityHeaders = [
     value: 'require-corp',
   },
   {
+    key: 'Cross-Origin-Opener-Policy',
+    value: 'same-origin',
+  },
+  {
     // Previene Clickjacking: impide que la app sea embebida en un <iframe>
     // de cualquier otro origen. Complementa a CSP frame-ancestors 'none'.
     key: 'X-Frame-Options',
