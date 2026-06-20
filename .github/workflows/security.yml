@@ -25,14 +25,12 @@ jobs:
 
       # ---- SAST ----
       - name: Semgrep (SAST)
-        continue-on-error: true   # quitar en remediacion
         uses: returntocorp/semgrep-action@v1
         with:
           config: p/javascript p/react p/owasp-top-ten
 
       # ---- Dependencias ----
       - name: npm audit
-        continue-on-error: true   # quitar en remediacion
         run: npm audit --audit-level=high
 
       # ---- Build + arranque ----
@@ -46,14 +44,13 @@ jobs:
 
       # ---- Tests propios (red de seguridad) ----
       - name: Tests de seguridad
-        continue-on-error: true   # quitar en remediacion
         run: npm test
 
       # ---- DAST: ZAP FULL SCAN (activo) ----
       - name: OWASP ZAP Full Scan
-        continue-on-error: true   # poner fail_action: true en remediacion
         uses: zaproxy/action-full-scan@v0.12.0
         with:
+          fail_action: true
           target: 'http://localhost:3000'
 
 # Nota de red: si el contenedor de ZAP no alcanza localhost:3000 en tu runner,
