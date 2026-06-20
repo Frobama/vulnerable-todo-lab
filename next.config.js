@@ -31,7 +31,7 @@ const securityHeaders = [
     key: 'Content-Security-Policy',
     value: [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-eval'",
+      "script-src 'self'",
       "style-src 'self'",
       "img-src 'self' data:",
       "font-src 'self'",
@@ -46,6 +46,10 @@ const securityHeaders = [
   {
     key: 'Cross-Origin-Resource-Policy',
     value: 'same-origin',
+  },
+  {
+    key: 'Cross-Origin-Embedder-Policy',
+    value: 'require-corp',
   },
   {
     // Previene Clickjacking: impide que la app sea embebida en un <iframe>
